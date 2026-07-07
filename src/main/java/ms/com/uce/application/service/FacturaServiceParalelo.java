@@ -20,11 +20,14 @@ public class FacturaServiceParalelo {
 
     @Inject
     private FacturaRepositoryImpl facturaRepository;
+    // @Inject
+    // private ReporteService reporteServiceInyectado;
+    // @Inject
+    // private MailService mailServiceInyectado;
     @Inject
-    private ReporteService reporteServiceInyectado;
+    private ReporteServiceTarea reporteService;
     @Inject
-    private MailService mailServiceInyectado;
-
+    private MailServiceTarea mailService;
     @MedirTiempo
     public void guardarFactura(Factura factura) {
 
@@ -41,24 +44,26 @@ public class FacturaServiceParalelo {
         reporte.setDescripcion("Reporte de Factura1");
         reporte.setFecha(LocalDate.now());
         reporte.setTipo("Financiero");
-        ReporteServiceTarea reporteService = new ReporteServiceTarea(reporte, reporteServiceInyectado);
-        executorService.submit(reporteService);
+        this.reporteService.setReporte(reporte);
+        // ReporteServiceTarea reporteService = new ReporteServiceTarea(reporte);
+        Future<?> futRepo = executorService.submit(reporteService);
 
         Mail mail = new Mail();
         mail.setDestinatario("matias@test.com1");
         mail.setAsunto("Factura1");
         mail.setCuerpo("1La factura de hoy sera a las 3:00 pm");
         mail.setFechaEnvio(LocalDate.of(2015, 5, 1));
-        MailServiceTarea mailService = new MailServiceTarea(mail, mailServiceInyectado);
-        executorService.submit(mailService);
+        this.mailService.setMail(mail);
+        // MailServiceTarea mailService = new MailServiceTarea(mail);
+        Future<?> futMail = executorService.submit(this.mailService);
 
+        try {
+            futRepo.get();
+            futMail.get();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } 
         // Cerrar el proceso de ejecucion - No se envia más tareas
         executorService.shutdown();
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        
     }
 }

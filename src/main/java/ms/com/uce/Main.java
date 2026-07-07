@@ -6,8 +6,7 @@ import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import ms.com.uce.application.service.FacturaService;
-import ms.com.uce.application.service.FacturaServiceParalelo;
+import ms.com.uce.application.service.FacturaServiceCompletableFuture;
 import ms.com.uce.domain.model.Factura;
 
 @QuarkusMain
@@ -18,7 +17,7 @@ public class Main {
 
     public static class App implements QuarkusApplication {
         @Inject
-        private FacturaServiceParalelo facturaService;
+        private FacturaServiceCompletableFuture facturaService;
 
         @Override
         public int run(String... args) {

@@ -1,18 +1,18 @@
 package ms.com.uce.application.service;
 
+import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Inject;
 import ms.com.uce.domain.model.Reporte;
-
+@Dependent
 public class ReporteServiceTarea implements Runnable {
 
-    // @Inject
+    @Inject
     private ReporteService reporteService;
 
     private Reporte reporte;
 
-    public ReporteServiceTarea(Reporte reporte, ReporteService reporteService) {
+    public void setReporte(Reporte reporte) {
         this.reporte = reporte;
-        this.reporteService = reporteService;
     }
 
     @Override
