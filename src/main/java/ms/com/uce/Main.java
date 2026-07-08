@@ -1,13 +1,11 @@
 package ms.com.uce;
 
-import java.time.LocalDate;
-
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import ms.com.uce.application.service.FacturaServiceCompletableFuture;
-import ms.com.uce.domain.model.Factura;
+import ms.com.uce.application.service.EstudianteService;
+import ms.com.uce.domain.model.Estudiante;
 
 @QuarkusMain
 public class Main {
@@ -15,22 +13,22 @@ public class Main {
         Quarkus.run(App.class, args);
     }
 
-    public static class App implements QuarkusApplication {
+     public static class App implements QuarkusApplication {
         @Inject
-        private FacturaServiceCompletableFuture facturaService;
+        EstudianteService estudianteService;   // Inyectamos el servicio
 
         @Override
         public int run(String... args) {
-            System.out.println("\n" + "Conectandose a base de datos" + "\n");
-            String nombreHilo = Thread.currentThread().getName();
-            System.out.println("El hilo actual (Main) es: " + nombreHilo);
-            System.out.println("ID: " + Thread.currentThread().threadId() + "\n");
+            System.out.println("Conectandose a base de datos...");
 
-            Factura f1 = new Factura();
-            f1.setNumero("9012726");
-            f1.setFecha(LocalDate.of(2015, 5, 1));
-            f1.setRuc("1234567890");
-            this.facturaService.guardarFactura(f1);
+            Estudiante estudiante = new Estudiante();
+            estudiante.setNombre("Juan");
+            estudiante.setApellido("Perez");
+            estudiante.setEmail("juan.perez@example.com");
+
+            estudianteService.agregar(estudiante);
+
+            System.out.println("Estudiante creado y auditoría registrada.");
             return 0;
         }
     }

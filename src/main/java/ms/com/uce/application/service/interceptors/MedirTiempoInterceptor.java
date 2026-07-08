@@ -1,11 +1,10 @@
 package ms.com.uce.application.service.interceptors;
 
 import jakarta.interceptor.AroundInvoke;
-import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
-@MedirTiempo
-@Interceptor
+//@MedirTiempo
+//@Interceptor
 public class MedirTiempoInterceptor {
     @AroundInvoke
     public Object tiempo(InvocationContext context) throws Exception {
