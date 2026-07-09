@@ -15,7 +15,7 @@ public class Main {
 
      public static class App implements QuarkusApplication {
         @Inject
-        EstudianteService estudianteService;   // Inyectamos el servicio
+        EstudianteService estudianteService;
 
         @Override
         public int run(String... args) {
@@ -28,7 +28,6 @@ public class Main {
 
             estudianteService.agregar(estudiante);
 
-            System.out.println("Estudiante creado y auditoría registrada.");
             return 0;
         }
     }

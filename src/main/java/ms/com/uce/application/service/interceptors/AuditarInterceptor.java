@@ -10,9 +10,9 @@ import jakarta.interceptor.InvocationContext;
 import ms.com.uce.domain.model.Auditoria;
 import ms.com.uce.domain.repository.AuditoriaRepo;
 
-@MedirTiempo
+@Auditar
 @Interceptor
-public class MedirTiempoInsertarInterceptor {
+public class AuditarInterceptor {
     @Inject
     private AuditoriaRepo repo;
   @AroundInvoke

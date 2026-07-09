@@ -3,9 +3,8 @@ package ms.com.uce.application.service;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import ms.com.uce.application.service.interceptors.MedirTiempo;
-import ms.com.uce.application.service.interceptors.MedirTiempo2;
-import ms.com.uce.application.service.interceptors.MedirTiempo3;
+import ms.com.uce.application.service.interceptors.Archivo;
+import ms.com.uce.application.service.interceptors.Auditar;
 import ms.com.uce.domain.model.Estudiante;
 import ms.com.uce.domain.repository.EstudianteRepo;
 
@@ -15,15 +14,15 @@ public class EstudianteService {
     @Inject
     private EstudianteRepo repo;
 
-    @MedirTiempo
+    @Archivo
     public void agregar(Estudiante e){
         this.repo.agregar(e);
     }
-    @MedirTiempo2
+    @Auditar
     public void eliminar(Integer id){
         this.repo.eliminar(id);
     }
-    @MedirTiempo3
+    @Auditar
     public void actualizar(Estudiante e){
         this.repo.actualizar(e);
     }
