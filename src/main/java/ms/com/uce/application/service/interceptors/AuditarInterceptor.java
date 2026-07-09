@@ -30,7 +30,7 @@ public class AuditarInterceptor {
 
             Auditoria auditoria = new Auditoria();
             auditoria.setMetodo(nombreMetodo);
-            auditoria.setArgumento(argumentos);
+            //auditoria.setArgumento(argumentos);
             auditoria.setFechaEjecucion(LocalDate.now());
             auditoria.setTiempoEjecucion(tiempoMs);
             repo.agregar(auditoria);

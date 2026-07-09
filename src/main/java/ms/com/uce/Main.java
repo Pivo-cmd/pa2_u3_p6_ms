@@ -1,11 +1,15 @@
 package ms.com.uce;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import ms.com.uce.application.service.EstudianteService;
-import ms.com.uce.domain.model.Estudiante;
+import ms.com.uce.application.service.ReporteService;
+import ms.com.uce.domain.model.Reporte;
 
 @QuarkusMain
 public class Main {
@@ -15,18 +19,21 @@ public class Main {
 
      public static class App implements QuarkusApplication {
         @Inject
-        EstudianteService estudianteService;
+        ReporteService reporteService;
 
         @Override
         public int run(String... args) {
             System.out.println("Conectandose a base de datos...");
-
-            Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Juan");
-            estudiante.setApellido("Perez");
-            estudiante.setEmail("juan.perez@example.com");
-
-            estudianteService.agregar(estudiante);
+            List<Reporte> reportes = new ArrayList<>();
+             for (int i = 1; i <= 10; i++) {
+            Reporte reporte = new Reporte();
+            reporte.setTitulo("Reporte " + i);
+            reporte.setDescripcion("Descripción del reporte " + i);
+            reporte.setFecha(LocalDate.now());
+            reporte.setTipo("Tipo " + "Agencia");          
+            reportes.add(reporte);
+        }
+            this.reporteService.guardarListaReportes(reportes);
 
             return 0;
         }
