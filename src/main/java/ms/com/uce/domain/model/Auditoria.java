@@ -1,6 +1,6 @@
 package ms.com.uce.domain.model;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,7 +23,7 @@ public class Auditoria {
     @Column(name = "audi_argumentos")
     private String argumento;
     @Column(name = "audi_fecha_ejecucion")
-    private LocalDate fechaEjecucion;
+    private LocalDateTime fechaEjecucion;
     @Column(name = "audi_tiempo_ejecucion")
     private Long tiempoEjecucion;
     public Integer getId() {
@@ -44,10 +44,10 @@ public class Auditoria {
     public void setArgumento(String argumento) {
         this.argumento = argumento;
     }
-    public LocalDate getFechaEjecucion() {
+    public LocalDateTime getFechaEjecucion() {
         return fechaEjecucion;
     }
-    public void setFechaEjecucion(LocalDate fechaEjecucion) {
+    public void setFechaEjecucion(LocalDateTime fechaEjecucion) {
         this.fechaEjecucion = fechaEjecucion;
     }
     public Long getTiempoEjecucion() {

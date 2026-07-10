@@ -1,6 +1,6 @@
 package ms.com.uce.application.service.interceptors;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 
 import jakarta.inject.Inject;
@@ -31,7 +31,7 @@ public class AuditarInterceptor {
             Auditoria auditoria = new Auditoria();
             auditoria.setMetodo(nombreMetodo);
             //auditoria.setArgumento(argumentos);
-            auditoria.setFechaEjecucion(LocalDate.now());
+            auditoria.setFechaEjecucion(LocalDateTime.now());
             auditoria.setTiempoEjecucion(tiempoMs);
             repo.agregar(auditoria);
         }
