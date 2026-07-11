@@ -16,16 +16,16 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl repoImpl;
 
-    @MedirTiempo
+    // @MedirTiempo
     public void guardarReporte(Reporte reporte) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("El hilo actual de ReporteService es: " + nombreHilo);
         System.out.println("ID: " + Thread.currentThread().threadId());
-        try {
-            Thread.sleep(100);
-        } catch (Exception e) {
-            System.out.println("Error al guardar el reporte: " + e.getMessage());
-        }
+        // try {
+        //     Thread.sleep(2000);
+        // } catch (Exception e) {
+        //     System.out.println("Error al guardar el reporte: " + e.getMessage());
+        // }
         this.repoImpl.persist(reporte);
     }
     @Auditar
@@ -34,6 +34,14 @@ public class ReporteService {
             this.guardarReporte(rep);
         }
     }
+    @Auditar
+    public void guardarListaReportesParalelo(List<Reporte> reportes) {
+        reportes.parallelStream().forEach( rep -> {
+            //Aquí se programa toda la logica aplicable a cada item de la lista
+            this.guardarReporte(rep);
+            });
+    }
+    
 
     public Reporte buscarPorId(Integer id) {
         return this.repoImpl.findById(id);
