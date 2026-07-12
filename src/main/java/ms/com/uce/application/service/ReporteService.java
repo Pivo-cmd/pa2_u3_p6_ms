@@ -6,7 +6,6 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import ms.com.uce.application.service.interceptors.Auditar;
-import ms.com.uce.application.service.interceptors.MedirTiempo;
 import ms.com.uce.domain.model.Reporte;
 import ms.com.uce.infrastructure.repository.ReporteRepositoryImpl;
 

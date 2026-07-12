@@ -16,11 +16,11 @@ public class LibroService {
     private LibroRepoImpl repo;
 
     public void guardaLibro(Libro libro) {
-        try {
-             Thread.sleep(200);
-         } catch (Exception e) {
-             System.out.println("Error al guardar el reporte: " + e.getMessage());
-         }
+        // try {
+        //      Thread.sleep(200);
+        //  } catch (Exception e) {
+        //      System.out.println("Error al guardar el reporte: " + e.getMessage());
+        //  }
         this.repo.persist(libro);
     }
 
@@ -29,5 +29,12 @@ public class LibroService {
         for (Libro l1 : listaLibros) {
             this.guardaLibro(l1);
         }
+    }
+    
+    @Auditar
+    public void guardarListaLibrosParalelo(List<Libro> listaLibros){
+        listaLibros.parallelStream().forEach(libros -> {
+            this.guardaLibro(libros);
+        });
     }
 }
